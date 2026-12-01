@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/dts-v1/;
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	/* ids do LK da Asus, lidos do DT em uso: msm-id 0x152, board-id 0xb 0 */
+	qcom,msm-id = <QCOM_ID_SDM450 0>;
+	qcom,board-id = <QCOM_BOARD_ID_QRD 0>;
+	/* Bootloader appears to really want to access symbols */
+	__symbols__ {};
+};
+
+&lk2nd {
+	a001d {
+		model = "Asus Zenfone Max Shot (ZB634KL)";
+		compatible = "asus,a001d";
+
+		lk2nd,match-panel;
+
+		/* shortcut: dtb-files ainda nao existe, definir na Fase 3 */
+
+		panel {
+			compatible = "asus,a001d-panel", "lk2nd,panel";
+
+			qcom,mdss_dsi_tcl_ft8719_1080p_video {
+				compatible = "asus,a001d-ft8719-tcl";
+			};
+		};
+
+		gpio-keys {
+			compatible = "gpio-keys";
+
+			volume-up {
+				lk2nd,code = <KEY_VOLUMEUP>;
+				gpios = <&tlmm 85 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			};
+			volume-down {
+				lk2nd,code = <KEY_VOLUMEDOWN>;
+				gpios = <&pmic_pon GPIO_PMIC_RESIN 0>;
+			};
+		};
+	};
+};

@@ -1,0 +1,49 @@
+maintainer="PocketLinuxServer contributors <contributors@example.com>"
+pkgname=device-asus-a001d
+pkgdesc="Asus ZenFone Max Shot (ZB634KL / A001D)"
+pkgver=1
+pkgrel=1
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	firmware-qcom-msm8953
+	linux-zen-msm8953
+	lk2nd-msm8953
+	mkbootimg
+	msm-firmware-loader
+	postmarketos-base
+	soc-qcom-msm8953
+	soc-qcom-msm8953-modem
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	kernel-cmdline.conf
+	modules-initfs
+	WCNSS_qcom_wlan_nv.bin
+	WCNSS_qcom_cfg.ini
+	WCNSS_wlan_dictionary.dat
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+
+	local fw="$pkgdir"/usr/lib/firmware/qcom/msm8953/asus/a001d
+	install -Dm644 "$srcdir"/WCNSS_qcom_wlan_nv.bin "$fw"/WCNSS_qcom_wlan_nv.bin
+	install -Dm644 "$srcdir"/WCNSS_qcom_cfg.ini "$fw"/WCNSS_qcom_cfg.ini
+	install -Dm644 "$srcdir"/WCNSS_wlan_dictionary.dat "$fw"/WCNSS_wlan_dictionary.dat
+}
+sha512sums="
+cdecd273041a5bc20c168a729778505ffc0038efacb2e1f101447bbfb981f975c678369c59f99b70f902855ec2af33551e51d8fad1bae3b542083896d58d344d  deviceinfo
+003e5228a2b2825f24cb8b4842e3c3f72b99225f0aef3cda5bb2de4e4beb5e1c84800ba48c6cf1b84fe042bd039912e67c545c00981b604db0c0f0bcb546f7c5  kernel-cmdline.conf
+4052b8108f6ebef331b637729da15d963e523da25d3014714dd67495cc81d1300ea1064ffc37e06ad5e4cc299acbf36ab57d0a6584cc29e7c8184c1acbdd0c55  modules-initfs
+27f835671d236d9fb58c8c582f9eabaea333241e261836d2b4813cd35f5d4087e5aa1ff34696cfee45947ad9d872354fab991c3dbe80aa18756f1cc60712cf9d  WCNSS_qcom_wlan_nv.bin
+687cb9e58ddef68740a1784f5f6e3c8ff977e307c941aeaf71af791d3ea8d9754547a2e65e4e9d6b0bd254b031664827caa238077df54f37c83fbb576b677ff6  WCNSS_qcom_cfg.ini
+0fed5c6d3ca97e28d17a057e4286fe065894efe2e9e31414c44efc552f87024656cdc9ca60fd6cb3fd8e67902d1a2804c66a32b80953c5565bb5962aa5424e07  WCNSS_wlan_dictionary.dat
+"

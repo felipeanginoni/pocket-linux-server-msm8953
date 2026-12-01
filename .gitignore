@@ -1,0 +1,7 @@
+# nunca publicar: backups, dados do aparelho e firmware extraido
+backup/
+dados/
+*.img
+*.bin
+*.tar
+WCNSS_*
