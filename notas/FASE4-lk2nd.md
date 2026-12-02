@@ -1,5 +1,7 @@
 # FASE 4 - lk2nd + dual boot (asus-a001d, MSM8953)
 
+> **Nota histórica:** pesquisa feita antes da instalação. As inferências sobre dual boot (Android no offset de 512 KiB) **não se confirmaram** no aparelho; o resultado real está em `../LICOES.md` e `../TUTORIAL.md`.
+
 Legenda: [CONFIRMADO] = dito na doc/codigo citado; [INFERENCIA] = deducao minha, validar antes de gravar.
 Aviso: wiki.postmarketos.org, docs.postmarketos.org e pkgs.postmarketos.org responderam 301 para dominios *.nura.eco. NAO segui (dominio nao verificado). Informacoes da wiki abaixo vem so de resumos de busca.
 

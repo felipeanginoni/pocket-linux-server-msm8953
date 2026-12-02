@@ -1,5 +1,7 @@
 # Revisão dos reguladores — sdm450-asus-a001d.dts
 
+> **Nota:** os dois ajustes (s1 e l2) já estão aplicados no DTS publicado. Os arquivos do levantamento citados abaixo (DT vivo e outros) não são publicados.
+
 Revisão só leitura do bloco `&rpm_requests/regulators` (copiado do Moto G6 `sdm450-motorola-ali`) contra o aparelho real.
 
 Fontes:

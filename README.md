@@ -40,6 +40,8 @@ Port de um Linux nativo (postmarketOS, kernel mainline `msm8953`) para um celula
 - `arquivos/` — DTS do kernel, entrada do lk2nd, pacotes do pmaports (`device-` e `linux-`), scripts de reparticionamento.
 - `notas/` — pesquisa do lk2nd e revisão dos reguladores.
 
+**Os scripts em `arquivos/scripts/` valem só para a instalação em que foram usados:** setores, GUIDs, UUID e `sha256` são dela. Em outro aparelho ou outra imagem eles abortam; use-os como modelo, recalcule os valores e não remova as verificações.
+
 **Não estão publicados (de propósito):** backups das partições (`persist` e `modem` têm dados do aparelho e IMEI), o número de série, o arquivo de calibração do Wi-Fi e senhas.
 
 ## Avisos
@@ -56,4 +58,4 @@ Cada arquivo mantém a licença do seu cabeçalho (`SPDX`):
 - `arquivos/pmaports-kernel/config-*`: **GPL-2.0-only** (configuração do kernel Linux).
 - `APKBUILD`: licença declarada em cada um (`license=`).
 - Scripts e demais arquivos de código sem cabeçalho: **MIT** (veja `LICENSE`).
-- Textos (`README`, `TUTORIAL`, `LICOES`, `notas/`): **CC BY 4.0** — reutilize citando a fonte.
+- Textos (`README`, `TUTORIAL`, `LICOES`, `notas/`): [**CC BY 4.0**](https://creativecommons.org/licenses/by/4.0/) — reutilize citando a fonte.

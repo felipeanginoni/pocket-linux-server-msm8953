@@ -24,7 +24,7 @@ Pré-requisitos: PC Linux com `adb`, `fastboot`, `dtc`, `sgdisk`, `python3`; `pm
    - reguladores: `s1` 870000–1156000, `l2` 1350000 fixo (câmera), resto como o do Moto G6 conferido contra o DT vivo.
    - `ramoops` no endereço que o lk2nd informa (`lk2nd.pass-ramoops`).
    - bateria limitada: `constant-charge-current-max-microamp = 1000000`, `voltage-max-design-microvolt = 4100000`.
-3. Wi-Fi: `wcnss`/`iris` com `qcom,wcn3660b`; o firmware `WCNSS_qcom_wlan_nv.bin` sai da `vendor` (`/vendor/etc/wifi/`) e vai em `/lib/firmware/qcom/msm8953/asus/a001d/` (empacotado no `device-`). Não publique esse arquivo.
+3. Wi-Fi: `wcnss`/`iris` com `qcom,wcn3660b`; o firmware `WCNSS_qcom_wlan_nv.bin` sai da `vendor` (`/vendor/etc/wifi/`) e vai em `/lib/firmware/qcom/msm8953/asus/a001d/` (empacotado no `device-`). Não publique esse arquivo. O `APKBUILD` do `device-` espera `WCNSS_qcom_wlan_nv.bin`, `WCNSS_qcom_cfg.ini` e `WCNSS_wlan_dictionary.dat` na pasta do pacote: copie os seus para lá e rode `pmbootstrap checksum` antes do `build`.
 4. Subir o pacote: `pmbootstrap checksum <pkg>`, `build <pkg>`, **aumentar `pkgrel` a cada mudança** (o pmbootstrap não rebuilda só porque o DTS mudou).
 5. `pmbootstrap install` e `pmbootstrap flasher boot`. Sinal de sucesso: a interface USB sobe e `ping 172.16.42.1` responde. `pmos.debug-shell` no cmdline abre um telnet na porta 23 do initramfs.
 6. Testar rootfs sem gravar no eMMC: gravar a imagem num microSD (por `nc` pela rede USB com `dd`, conferindo tipo `SD` e tamanho antes) e subir com `flasher boot`.

@@ -113,7 +113,7 @@
 		vdd_l8_l11_l12_l13_l14_l15-supply = <&vph_pwr>;
 		vdd_l9_l10_l17_l18_l22-supply = <&vph_pwr>;
 
-		/* shortcut: tensoes copiadas do Moto G6 (mesmo SoC/PMIC), revisar contra regulators-root.txt antes da Fase 4 */
+		/* tensoes baseadas no Moto G6 (mesmo SoC/PMIC) e conferidas contra o DT vivo do Android */
 		pm8953_s1: s1 {
 			regulator-min-microvolt = <870000>;
 			regulator-max-microvolt = <1156000>;
